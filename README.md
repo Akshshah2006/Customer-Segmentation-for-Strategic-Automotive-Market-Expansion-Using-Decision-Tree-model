@@ -8,7 +8,7 @@ To develop a machine learning model that accurately predicts customer segments a
 
 
 
- Models Used
+ ##Models Used
 
 - Decision Tree Classifier
 - Random Forest Classifier
@@ -84,4 +84,6 @@ The project demonstrates how machine learning models, especially ensemble method
 
 ## 👨‍💻 Author
 
-Your Name**
+Aksh Shah
+Rence Vithlani
+Mit Prajapati
