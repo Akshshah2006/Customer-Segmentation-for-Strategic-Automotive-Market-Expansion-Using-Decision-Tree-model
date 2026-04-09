@@ -84,6 +84,6 @@ The project demonstrates how machine learning models, especially ensemble method
 
 ## 👨‍💻 Author
 
-Aksh Shah
-Rence Vithlani
+Aksh Shah,
+Rence Vithlani,
 Mit Prajapati
