@@ -1,6 +1,4 @@
-# ==============================
 # 1. IMPORT LIBRARIES
-# ==============================
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,15 +10,11 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-# ==============================
 # 2. LOAD DATA
-# ==============================
 train = pd.read_csv("Train.csv")
 test = pd.read_csv("Test.csv")
 
-# ==============================
 # 3. HANDLE MISSING VALUES
-# ==============================
 def fill_missing(df):
     df['Ever_Married'] = df['Ever_Married'].fillna('No')
     df['Graduated'] = df['Graduated'].fillna('No')
@@ -33,9 +27,7 @@ def fill_missing(df):
 train = fill_missing(train)
 test = fill_missing(test)
 
-# ==============================
 # 4. ENCODING
-# ==============================
 le_dict = {}
 
 categorical_cols = train.select_dtypes(include='object').columns
@@ -50,15 +42,11 @@ for col in categorical_cols:
     if col in test.columns:
         test[col] = le_dict[col].transform(test[col])
 
-# ==============================
 # 5. ENCODE TARGET
-# ==============================
 target_le = LabelEncoder()
 train['Segmentation'] = target_le.fit_transform(train['Segmentation'])
 
-# ==============================
 # 6. SPLIT DATA
-# ==============================
 X = train.drop(['Segmentation', 'ID'], axis=1)
 y = train['Segmentation']
 
@@ -66,25 +54,19 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# ==============================
 # 7. DECISION TREE MODEL
-# ==============================
 dt_model = DecisionTreeClassifier(max_depth=6, random_state=42)
 dt_model.fit(X_train, y_train)
 
 dt_pred = dt_model.predict(X_val)
 
-# ==============================
 # 8. RANDOM FOREST MODEL
-# ==============================
 rf_model = RandomForestClassifier(n_estimators=100, max_depth=6, random_state=42)
 rf_model.fit(X_train, y_train)
 
 rf_pred = rf_model.predict(X_val)
 
-# ==============================
 # 9. EVALUATION
-# ==============================
 
 print("===== DECISION TREE =====")
 print("Accuracy:", accuracy_score(y_val, dt_pred))
@@ -94,9 +76,7 @@ print("\n===== RANDOM FOREST =====")
 print("Accuracy:", accuracy_score(y_val, rf_pred))
 print(classification_report(y_val, rf_pred))
 
-# ==============================
 # 10. CONFUSION MATRICES
-# ==============================
 dt_cm = confusion_matrix(y_val, dt_pred)
 rf_cm = confusion_matrix(y_val, rf_pred)
 
@@ -112,9 +92,7 @@ plt.title("Random Forest")
 
 plt.show()
 
-# ==============================
 # 11. ACCURACY COMPARISON GRAPH 🔥
-# ==============================
 dt_acc = accuracy_score(y_val, dt_pred)
 rf_acc = accuracy_score(y_val, rf_pred)
 
@@ -127,9 +105,7 @@ plt.title("Model Accuracy Comparison")
 plt.ylabel("Accuracy")
 plt.show()
 
-# ==============================
 # 12. FEATURE IMPORTANCE (RF BEST)
-# ==============================
 importance = pd.DataFrame({
     'Feature': X.columns,
     'Importance': rf_model.feature_importances_
@@ -141,25 +117,20 @@ plt.gca().invert_yaxis()
 plt.title("Feature Importance (Random Forest)")
 plt.show()
 
-# ==============================
 # 13. DECISION TREE VISUALIZATION
-# ==============================
 plt.figure(figsize=(20,10))
 plot_tree(dt_model, feature_names=X.columns, class_names=['A','B','C','D'], filled=True)
 plt.show()
 
-# ==============================
 # 14. TEST PREDICTION (USE BEST MODEL)
-# ==============================
+
 # usually Random Forest performs better
 X_test = test.drop(['ID'], axis=1)
 
 final_pred = rf_model.predict(X_test)
 final_pred = target_le.inverse_transform(final_pred)
 
-# ==============================
 # 15. SAVE SUBMISSION
-# ==============================
 submission = pd.DataFrame({
     'ID': test['ID'],
     'Segmentation': final_pred
